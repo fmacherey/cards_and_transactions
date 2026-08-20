@@ -2,8 +2,14 @@ import "./App.css";
 import { TopRow } from "./components/Layout/TopRow";
 import useSWR from "swr";
 import CardResponse from "./data/cards.json";
-import type { UserContextKeys } from "./types";
+import TransactionResponse from "./data/transactions.json";
+import type {
+  Transaction,
+  TransactionCollection,
+  UserContextKeys,
+} from "./types";
 import { useState } from "react";
+import { BottomRow } from "./components/Layout/BottonRow";
 
 function App() {
   const [currentUserContext, setCurrentUserContext] =
@@ -19,6 +25,12 @@ function App() {
     "user-card-details",
     // TODO: add fetching logic from real server here
     () => CardResponse,
+  );
+  const { data: transactionsDetails } = useSWR(
+    "user-transactions",
+    // TODO: add fetching logic from real server here
+    // us `as cast` as json keys are always strings, but we are using well defined enum keys
+    () => TransactionResponse as TransactionCollection,
   );
 
   if (!userSession || !userCardDetails) {
@@ -40,7 +52,12 @@ function App() {
     },
   };
 
-  console.log("userContext", userSession, userCardDetails, userContext);
+  const transactions: Transaction[] =
+    transactionsDetails == undefined
+      ? []
+      : transactionsDetails[userSession[currentUserContext]] || [];
+
+  console.log("userContext", userContext, transactions);
 
   return (
     <main className="App">
@@ -51,6 +68,7 @@ function App() {
         currentUserContext={currentUserContext}
         setCurrentUserContext={setCurrentUserContext}
       />
+      <BottomRow transactions={transactions} />
     </main>
   );
 }

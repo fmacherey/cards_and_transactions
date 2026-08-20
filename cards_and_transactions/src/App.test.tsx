@@ -1,31 +1,87 @@
 import { render, screen } from "@testing-library/react";
-import { vi } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import App from "./App";
 import CardResponse from "./data/cards.json";
+import TransactionResponse from "./data/transactions.json";
+
+const { mockUseSWR } = vi.hoisted(() => ({
+  mockUseSWR: vi.fn(),
+}));
 
 vi.mock("swr", () => ({
-  default: (key: string) => {
+  default: mockUseSWR,
+}));
+
+const defaultSession = {
+  private: "lkmfkl-mlfkm-dlkfm",
+  business: "elek-n3lk-4m3lk4",
+};
+
+beforeEach(() => {
+  mockUseSWR.mockReset();
+  mockUseSWR.mockImplementation((key: string) => {
     if (key === "user-session") {
-      return {
-        data: {
-          private: "lkmfkl-mlfkm-dlkfm",
-          business: "elek-n3lk-4m3lk4",
-        },
-      };
+      return { data: defaultSession };
     }
 
     if (key === "user-card-details") {
-      return {
-        data: CardResponse,
-      };
+      return { data: CardResponse };
+    }
+
+    if (key === "user-transactions") {
+      return { data: TransactionResponse };
     }
 
     return { data: undefined };
-  },
-}));
+  });
+});
 
-test("should render the headline", () => {
-  render(<App />);
-  const headline = screen.getByText(/Cards & Transactions/i);
-  expect(headline).toBeInTheDocument();
+describe("App", () => {
+  test("renders loading state when session data is missing", () => {
+    mockUseSWR.mockImplementation((key: string) => {
+      if (key === "user-session") {
+        return { data: undefined };
+      }
+
+      if (key === "user-card-details") {
+        return { data: CardResponse };
+      }
+
+      if (key === "user-transactions") {
+        return { data: TransactionResponse };
+      }
+
+      return { data: undefined };
+    });
+
+    render(<App />);
+
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
+  });
+
+  test("renders headline, card contexts, and private transactions by default", () => {
+    render(<App />);
+
+    expect(screen.getByText(/Cards & Transactions/i)).toBeInTheDocument();
+    expect(screen.getByText("Private Card")).toBeInTheDocument();
+    expect(screen.getByText("Business Card")).toBeInTheDocument();
+
+    expect(screen.getByText("Food")).toBeInTheDocument();
+    expect(screen.getByText("Snack")).toBeInTheDocument();
+    expect(screen.queryByText("Smart Phone")).not.toBeInTheDocument();
+  });
+
+  test("switches transactions when changing to business context", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(
+      screen.getByRole("button", { name: /switch to business context/i }),
+    );
+
+    expect(screen.getByText("Smart Phone")).toBeInTheDocument();
+    expect(screen.getByText("Chocolate Bar")).toBeInTheDocument();
+    expect(screen.queryByText("Food")).not.toBeInTheDocument();
+  });
 });

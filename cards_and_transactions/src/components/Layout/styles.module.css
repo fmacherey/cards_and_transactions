@@ -8,3 +8,10 @@
 .contextButton {
   flex: 1;
 }
+
+.bottomRowContainer {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  width: 100%;
+}

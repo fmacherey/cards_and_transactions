@@ -76,3 +76,9 @@ yarn lint
 - Follow existing TypeScript + React patterns in `src/`.
 - Add or update tests for behavior changes when possible.
 - Prefer running `yarn test:ci` after modifying logic to confirm everything passes.
+
+## Testing Guidelines
+
+- For interaction tests, prefer `@testing-library/user-event` over `fireEvent`.
+- Use `const user = userEvent.setup()` and `await user.click(...)` for click flows.
+- Keep assertions focused on user-visible behavior instead of implementation details.

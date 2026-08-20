@@ -96,8 +96,9 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 
 - Used model: GPT-5.3-Codex
 - Use autocompletion / next edit suggestions in vscode
-- help with boilerplate code
+- help with boilerplate code e.g. cn/classNames helper.
 - add and maintain agents.md file, to help AI to work with the project.
+- General: always proof-read AI results before commit them
 
 ### Notes for myself
 
@@ -112,3 +113,5 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - blue box: selected state or private/business indicator?
 - Validate soloution with AI at the end?
 - Filter box, ignore signum +/- and show both?
+- React context for switching between private/business?
+- add eslint, prettier, format pipeline?
