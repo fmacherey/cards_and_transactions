@@ -61,8 +61,8 @@ describe("BottomRow", () => {
     render(<BottomRow transactions={transactions} />);
 
     expect(screen.getByText("Coffee")).toBeInTheDocument();
-    expect(screen.getByText("3.5")).toBeInTheDocument();
+    expect(screen.getByText("3,50 €")).toBeInTheDocument();
     expect(screen.getByText("Salary")).toBeInTheDocument();
-    expect(screen.getByText("-1000")).toBeInTheDocument();
+    expect(screen.getByText("-1.000,00 €")).toBeInTheDocument();
   });
 });

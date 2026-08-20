@@ -1,3 +1,5 @@
+// global project and generic types
+
 type UserContextEntry = {
   id: string;
   description: string;

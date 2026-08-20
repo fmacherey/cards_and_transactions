@@ -115,3 +115,6 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - Filter box, ignore signum +/- and show both?
 - React context for switching between private/business?
 - add eslint, prettier, format pipeline?
+- use "style-guide" for colors, font-sizes etc.
+- muliply values by -1 because its outgoing money?
+- add filter box
