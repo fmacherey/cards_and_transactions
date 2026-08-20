@@ -1,0 +1,10 @@
+.topRowContainer {
+  display: flex;
+  gap: 10px;
+  flex-direction: row;
+  width: 100%;
+}
+
+.contextButton {
+  flex: 1;
+}

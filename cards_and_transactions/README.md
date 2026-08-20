@@ -92,15 +92,23 @@ The goal of this exercise is to understand your technical decisions and developm
 
 Install dependencies with `yarn install` and the run project with `yarn dev`. Unit-Tests can be running with `yarn test` in watch mode or `yarn test:ci` for CI.
 
+### Usages of AI in this project
+
+- Used model: GPT-5.3-Codex
+- Use autocompletion / next edit suggestions in vscode
+- help with boilerplate code
+- add and maintain agents.md file, to help AI to work with the project.
+
 ### Notes for myself
+
 - useSWR, data fetching, caching
 - how to treat negagtiv values
 - filter for negativ values
 - show negative in green, positive in red
 - add sum label
-- readme and run instructions, bundle as zip 
+- readme and run instructions, bundle as zip
 - Problem with integer and number in banking calculations
 - Refund is negative in data, but should be displayed in green/as income
-- blue box: selected state or private/business indicator? 
+- blue box: selected state or private/business indicator?
 - Validate soloution with AI at the end?
 - Filter box, ignore signum +/- and show both?
