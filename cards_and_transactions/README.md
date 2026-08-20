@@ -10,26 +10,25 @@ A rough interface sketch is included in the repository to illustrate the intende
 
 ![image](docs/cardTransactionDesigns.png)
 
-
 ## Functional Requirements
 
 ### Card Selection
 
-* Display a list of payment cards
-* The user can select one of the cards
-* The selected card becomes the active context of the page
+- Display a list of payment cards
+- The user can select one of the cards
+- The selected card becomes the active context of the page
 
 ### Transactions
 
-* When a card is selected, show the transactions belonging to that card
-* The transactions should visually relate to the selected card (for example: matching background color or another clear visual connection)
+- When a card is selected, show the transactions belonging to that card
+- The transactions should visually relate to the selected card (for example: matching background color or another clear visual connection)
 
 ### Filtering
 
-* A numeric filter field must exist between the cards and the transactions list
-* The user can enter an amount
-* Only transactions with an amount **greater than or equal to** the entered value remain visible
-* When the user switches to another card, the filter input resets
+- A numeric filter field must exist between the cards and the transactions list
+- The user can enter an amount
+- Only transactions with an amount **greater than or equal to** the entered value remain visible
+- When the user switches to another card, the filter input resets
 
 ## Technical Setup
 
@@ -37,8 +36,8 @@ Use the framework relevant to the role you applied for (e.g. React, Vue, etc.).
 
 You may:
 
-* use the included starter project, or
-* create your own setup from scratch
+- use the included starter project, or
+- create your own setup from scratch
 
 You are free to add any libraries you consider appropriate (state management, routing, testing tools, UI helpers, etc.).
 
@@ -79,11 +78,29 @@ A solution that reflects engineering maturity and consideration for long-term ma
 
 Please provide:
 
-* the full source code
-* a short `README` explaining:
-
-  * how to run the project
-  * assumptions or tradeoffs you made
-  * what you would improve with more time
+- the full source code
+- a short `README` explaining:
+  - how to run the project
+  - assumptions or tradeoffs you made
+  - what you would improve with more time
 
 The goal of this exercise is to understand your technical decisions and development approach when implementing a real feature.
+
+## Soloution of Exercise
+
+### Run project
+
+Install dependencies with `yarn install` and the run project with `yarn dev`. Unit-Tests can be running with `yarn test` in watch mode or `yarn test:ci` for CI.
+
+### Notes for myself
+- useSWR, data fetching, caching
+- how to treat negagtiv values
+- filter for negativ values
+- show negative in green, positive in red
+- add sum label
+- readme and run instructions, bundle as zip 
+- Problem with integer and number in banking calculations
+- Refund is negative in data, but should be displayed in green/as income
+- blue box: selected state or private/business indicator? 
+- Validate soloution with AI at the end?
+- Filter box, ignore signum +/- and show both?
