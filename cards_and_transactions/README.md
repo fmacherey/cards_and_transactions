@@ -13,6 +13,7 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - help with boilerplate code e.g. cn/classNames helper.
 - help with implementing test spec files
 - add and maintain agents.md file, to help AI to work with the project.
+- generate ./scripts/pack.sh
 - General: always proof-read AI results before commit them
 
 ## Things to discuss in next call and stumbled over when doing the task
