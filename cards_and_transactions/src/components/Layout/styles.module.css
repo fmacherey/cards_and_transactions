@@ -34,6 +34,13 @@
 .description {
   text-align: left;
   margin: 10px;
+  padding-inline: 10px;
+}
+
+.balanceContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 0.25em;
 }
 
 .amountLabel {

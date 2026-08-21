@@ -3,6 +3,11 @@
 exports[`BottomRow > renders all transactions 1`] = `
 <div>
   <div
+    class="description"
+  >
+    Private Card transactions
+  </div>
+  <div
     class="bottomRowContainer"
   >
     <div
@@ -38,6 +43,12 @@ exports[`BottomRow > renders all transactions 1`] = `
       </div>
     </div>
   </div>
+</div>
+`;
+
+exports[`BottomRow > returns nothing when transactions are empty 1`] = `
+<div>
+  No transactions available
 </div>
 `;
 

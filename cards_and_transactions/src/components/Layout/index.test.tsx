@@ -63,12 +63,19 @@ describe("BottomRow", () => {
   ];
 
   test("returns nothing when transactions are empty", () => {
-    const { container } = render(<BottomRow transactions={[]} />);
-    expect(container.firstChild).toBeNull();
+    const { container } = render(
+      <BottomRow transactions={[]} description="Private Card transactions" />,
+    );
+    expect(container.firstChild).toMatchSnapshot();
   });
 
   test("renders all transactions", () => {
-    const { container } = render(<BottomRow transactions={transactions} />);
+    const { container } = render(
+      <BottomRow
+        transactions={transactions}
+        description="Private Card transactions"
+      />,
+    );
 
     expect(screen.getByText("Coffee")).toBeInTheDocument();
     expect(screen.getByText("3,50 €")).toBeInTheDocument();

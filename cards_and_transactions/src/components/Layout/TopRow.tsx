@@ -1,6 +1,7 @@
 import type { UserContext, UserContextKeys } from "../../types";
 import { Card } from "../Card";
 import { VerticalCard } from "../CardLayout/VerticalCard";
+import { FormatCurrency } from "../FormatCurrency";
 import styles from "./styles.module.css";
 
 type TopRowProps = {
@@ -36,6 +37,16 @@ export const TopRow = ({
             <VerticalCard>
               <div>{userContext.private.description}</div>
               <div>{userContext.private.id}</div>
+              {userContext.private.balance ? (
+                <div className={styles.balanceContainer}>
+                  Current Balance:
+                  <FormatCurrency
+                    value={userContext.private.balance}
+                    locale="de-DE"
+                    currency="EUR"
+                  />
+                </div>
+              ) : null}
             </VerticalCard>
           </Card>
         </span>
@@ -52,6 +63,16 @@ export const TopRow = ({
             <VerticalCard>
               <div>{userContext.business.description}</div>
               <div>{userContext.business.id}</div>
+              {userContext.business.balance ? (
+                <div className={styles.balanceContainer}>
+                  Current Balance:
+                  <FormatCurrency
+                    value={userContext.business.balance}
+                    locale="de-DE"
+                    currency="EUR"
+                  />
+                </div>
+              ) : null}
             </VerticalCard>
           </Card>
         </span>

@@ -1,63 +1,55 @@
 import "./App.css";
 import { TopRow } from "./components/Layout/TopRow";
-import useSWR from "swr";
-import CardResponse from "./data/cards.json";
-import TransactionResponse from "./data/transactions.json";
-import type {
-  Transaction,
-  TransactionCollection,
-  UserContextKeys,
-} from "./types";
+import type { Transaction, UserContext, UserContextKeys } from "./types";
 import { useState } from "react";
 import { BottomRow } from "./components/Layout/BottonRow";
 import { CenterRow } from "./components/Layout/CenterRow";
+import {
+  useTransactionDetails,
+  useUserCardDetails,
+  useUserSession,
+} from "./api";
 
 function App() {
   const [currentFilter, setCurrentFilter] = useState<number | null>(null);
   const [currentUserContext, setCurrentUserContext] =
     useState<UserContextKeys>("private");
-  const { data: userSession } = useSWR("user-session", () => {
-    // TODO: this is normally handled by login and session management, to retrieve session information.
-    return {
-      private: "lkmfkl-mlfkm-dlkfm",
-      business: "elek-n3lk-4m3lk4",
-    };
-  });
-  const { data: userCardDetails } = useSWR(
-    "user-card-details",
-    // TODO: add fetching logic from real server here
-    () => CardResponse,
-  );
-  const { data: transactionsDetails } = useSWR(
-    "user-transactions",
-    // TODO: add fetching logic from real server here
-    // us `as cast` as json keys are always strings, but we are using well defined enum keys
-    () => TransactionResponse as TransactionCollection,
-  );
+  const userSession = useUserSession();
+  const userCardDetails = useUserCardDetails();
+  const transactionDetails = useTransactionDetails();
 
   if (!userSession || !userCardDetails) {
     return <div>Loading...</div>;
   }
 
-  const userContext = {
+  // type annotation is implicit, but add for clarity here
+  const userContext: UserContext = {
     private: {
       id: userSession.private,
       description:
         userCardDetails.find((entry) => entry.id === userSession.private)
           ?.description || "",
+      balance: transactionDetails?.[userSession.private]?.reduce(
+        (acc, transaction) => acc + transaction.amount,
+        0,
+      ),
     },
     business: {
       id: userSession.business,
       description:
         userCardDetails.find((entry) => entry.id === userSession.business)
           ?.description || "",
+      balance: transactionDetails?.[userSession.business]?.reduce(
+        (acc, transaction) => acc + transaction.amount,
+        0,
+      ),
     },
   };
 
   const transactions: Transaction[] =
-    transactionsDetails == undefined
+    transactionDetails == undefined
       ? []
-      : transactionsDetails[userSession[currentUserContext]] || [];
+      : transactionDetails[userSession[currentUserContext]] || [];
 
   console.log("userContext", { userContext, transactions, currentFilter });
   let filteredTransactions = transactions;
@@ -80,7 +72,10 @@ function App() {
         currentFilter={currentFilter}
         setCurrentFilter={setCurrentFilter}
       />
-      <BottomRow transactions={filteredTransactions} />
+      <BottomRow
+        transactions={filteredTransactions}
+        description={`${userContext[currentUserContext].description} transactions`}
+      />
     </main>
   );
 }

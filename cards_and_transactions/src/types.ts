@@ -3,6 +3,7 @@
 type UserContextEntry = {
   id: string;
   description: string;
+  balance?: number; // optional balance property for user context entries
 };
 
 export type UserContextKeys = "private" | "business";
