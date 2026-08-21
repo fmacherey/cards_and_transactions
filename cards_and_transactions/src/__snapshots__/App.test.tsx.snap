@@ -1,5 +1,104 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`App > filters transactions when a filter is applied 1`] = `
+<div>
+  <main
+    class="App"
+  >
+    <h1>
+      Cards & Transactions
+    </h1>
+    <div
+      class="description"
+    >
+      Select private or business payments
+    </div>
+    <div
+      class="topRowContainer"
+    >
+      <span
+        aria-label="Switch to private context"
+        class="contextButton"
+        role="button"
+      >
+        <div
+          class="container"
+        >
+          <div
+            class="verticalCart"
+          >
+            <div>
+              Private Card
+            </div>
+            <div>
+              lkmfkl-mlfkm-dlkfm
+            </div>
+          </div>
+        </div>
+      </span>
+      <span
+        aria-label="Switch to business context"
+        class="contextButton"
+        role="button"
+      >
+        <div
+          class="container containerActive"
+        >
+          <div
+            class="verticalCart"
+          >
+            <div>
+              Business Card
+            </div>
+            <div>
+              elek-n3lk-4m3lk4
+            </div>
+          </div>
+        </div>
+      </span>
+    </div>
+    <div
+      class="centerRowContainer"
+    >
+      <label
+        class="amountLabel"
+        for="amountInput"
+      >
+        Filter by amount greater or equal:
+      </label>
+      <input
+        class="amountInput"
+        id="amountInput"
+        name="amountInput"
+        placeholder="Filter for amount"
+        type="text"
+        value="500"
+      />
+    </div>
+    <div
+      class="bottomRowContainer"
+    >
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            Smart Phone
+          </div>
+          <span
+            class=""
+          >
+            533,48 €
+          </span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+`;
+
 exports[`App > renders headline, card contexts, and private transactions by default 1`] = `
 <div>
   <main
@@ -56,6 +155,24 @@ exports[`App > renders headline, card contexts, and private transactions by defa
           </div>
         </div>
       </span>
+    </div>
+    <div
+      class="centerRowContainer"
+    >
+      <label
+        class="amountLabel"
+        for="amountInput"
+      >
+        Filter by amount greater or equal:
+      </label>
+      <input
+        class="amountInput"
+        id="amountInput"
+        name="amountInput"
+        placeholder="Filter for amount"
+        type="text"
+        value=""
+      />
     </div>
     <div
       class="bottomRowContainer"
@@ -177,6 +294,24 @@ exports[`App > switches transactions when changing to business context 1`] = `
           </div>
         </div>
       </span>
+    </div>
+    <div
+      class="centerRowContainer"
+    >
+      <label
+        class="amountLabel"
+        for="amountInput"
+      >
+        Filter by amount greater or equal:
+      </label>
+      <input
+        class="amountInput"
+        id="amountInput"
+        name="amountInput"
+        placeholder="Filter for amount"
+        type="text"
+        value=""
+      />
     </div>
     <div
       class="bottomRowContainer"

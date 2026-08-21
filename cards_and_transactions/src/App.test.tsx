@@ -87,4 +87,25 @@ describe("App", () => {
     expect(screen.queryByText("Food")).not.toBeInTheDocument();
     expect(container).toMatchSnapshot();
   });
+
+  test("filters transactions when a filter is applied", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+
+    await user.click(
+      screen.getByRole("button", { name: /switch to business context/i }),
+    );
+
+    expect(screen.getByText("Smart Phone")).toBeInTheDocument();
+    expect(screen.getByText("Chocolate Bar")).toBeInTheDocument();
+
+    const amountInput = screen.getByRole("textbox", {
+      name: /filter by amount greater or equal/i,
+    });
+    await user.type(amountInput, "500");
+
+    expect(screen.getByText("Smart Phone")).toBeInTheDocument();
+    expect(screen.queryByText("Chocolate Bar")).not.toBeInTheDocument();
+    expect(container).toMatchSnapshot();
+  });
 });

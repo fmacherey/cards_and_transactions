@@ -7,12 +7,14 @@ type TopRowProps = {
   userContext: UserContext;
   currentUserContext: UserContextKeys;
   setCurrentUserContext: React.Dispatch<React.SetStateAction<UserContextKeys>>;
+  setCurrentFilter: React.Dispatch<React.SetStateAction<number | null>>;
 };
 
 export const TopRow = ({
   userContext,
   currentUserContext,
   setCurrentUserContext,
+  setCurrentFilter,
 }: TopRowProps) => {
   // TODO: maybe loop over Object.keys(userContext), double check with product philosophy
   return (
@@ -22,7 +24,10 @@ export const TopRow = ({
       </div>
       <div className={styles.topRowContainer}>
         <span
-          onClick={() => setCurrentUserContext("private")}
+          onClick={() => {
+            setCurrentUserContext("private");
+            setCurrentFilter(null);
+          }}
           role="button"
           aria-label="Switch to private context"
           className={styles.contextButton}
@@ -35,7 +40,10 @@ export const TopRow = ({
           </Card>
         </span>
         <span
-          onClick={() => setCurrentUserContext("business")}
+          onClick={() => {
+            setCurrentUserContext("business");
+            setCurrentFilter(null);
+          }}
           role="button"
           aria-label="Switch to business context"
           className={styles.contextButton}

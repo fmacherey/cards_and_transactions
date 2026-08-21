@@ -41,6 +41,29 @@ exports[`BottomRow > renders all transactions 1`] = `
 </div>
 `;
 
+exports[`CenterRow > renders input field 1`] = `
+<div>
+  <div
+    class="centerRowContainer"
+  >
+    <label
+      class="amountLabel"
+      for="amountInput"
+    >
+      Filter by amount greater or equal:
+    </label>
+    <input
+      class="amountInput"
+      id="amountInput"
+      name="amountInput"
+      placeholder="Filter for amount"
+      type="text"
+      value=""
+    />
+  </div>
+</div>
+`;
+
 exports[`TopRow > calls context setter when user switches context 1`] = `
 <div>
   <div

@@ -10,8 +10,10 @@ import type {
 } from "./types";
 import { useState } from "react";
 import { BottomRow } from "./components/Layout/BottonRow";
+import { CenterRow } from "./components/Layout/CenterRow";
 
 function App() {
+  const [currentFilter, setCurrentFilter] = useState<number | null>(null);
   const [currentUserContext, setCurrentUserContext] =
     useState<UserContextKeys>("private");
   const { data: userSession } = useSWR("user-session", () => {
@@ -57,18 +59,28 @@ function App() {
       ? []
       : transactionsDetails[userSession[currentUserContext]] || [];
 
-  console.log("userContext", userContext, transactions);
+  console.log("userContext", { userContext, transactions, currentFilter });
+  let filteredTransactions = transactions;
+  if (currentFilter !== null) {
+    filteredTransactions = transactions.filter(
+      (transaction) => transaction.amount >= currentFilter,
+    );
+  }
 
   return (
     <main className="App">
       <h1>Cards & Transactions</h1>
-
       <TopRow
         userContext={userContext}
         currentUserContext={currentUserContext}
         setCurrentUserContext={setCurrentUserContext}
+        setCurrentFilter={setCurrentFilter}
       />
-      <BottomRow transactions={transactions} />
+      <CenterRow
+        currentFilter={currentFilter}
+        setCurrentFilter={setCurrentFilter}
+      />
+      <BottomRow transactions={filteredTransactions} />
     </main>
   );
 }

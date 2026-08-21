@@ -100,6 +100,11 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - add and maintain agents.md file, to help AI to work with the project.
 - General: always proof-read AI results before commit them
 
+### Things to discuss in next call in stumbled over when doing the task
+
+- Transaction values as float: this can lead to rounding issue due to floating calculations. Better is using integer cents. Keeping the floats here to let the data source as it is.
+- Values are logically flipped in data source: outgoing money is positive, but incoming money (the refund example value) is negative. This might be confusing for a user. Keeping that in the data source for now. Like when you have a post-paid credit card, there are normally outgoing transactions. This is s.th. to discuss with product philosophy, so who is the user of the ui, and what they expect from the transactions list.
+
 ### Notes for myself
 
 - useSWR, data fetching, caching
