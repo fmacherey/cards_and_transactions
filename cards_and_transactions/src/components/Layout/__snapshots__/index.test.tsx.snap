@@ -1,0 +1,204 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BottomRow > renders all transactions 1`] = `
+<div>
+  <div
+    class="bottomRowContainer"
+  >
+    <div
+      class="container"
+    >
+      <div
+        class="horizontalCart spaceBetween"
+      >
+        <div>
+          Coffee
+        </div>
+        <span
+          class=""
+        >
+          3,50 €
+        </span>
+      </div>
+    </div>
+    <div
+      class="container"
+    >
+      <div
+        class="horizontalCart spaceBetween"
+      >
+        <div>
+          Salary
+        </div>
+        <span
+          class="highlightFont"
+        >
+          -1.000,00 €
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`TopRow > calls context setter when user switches context 1`] = `
+<div>
+  <div
+    class="description"
+  >
+    Select private or business payments
+  </div>
+  <div
+    class="topRowContainer"
+  >
+    <span
+      aria-label="Switch to private context"
+      class="contextButton"
+      role="button"
+    >
+      <div
+        class="container containerActive"
+      >
+        <div
+          class="verticalCart"
+        >
+          <div>
+            Private Card
+          </div>
+          <div>
+            private-id
+          </div>
+        </div>
+      </div>
+    </span>
+    <span
+      aria-label="Switch to business context"
+      class="contextButton"
+      role="button"
+    >
+      <div
+        class="container"
+      >
+        <div
+          class="verticalCart"
+        >
+          <div>
+            Business Card
+          </div>
+          <div>
+            business-id
+          </div>
+        </div>
+      </div>
+    </span>
+  </div>
+</div>
+`;
+
+exports[`TopRow > calls context setter when user switches context 2`] = `
+<div>
+  <div
+    class="description"
+  >
+    Select private or business payments
+  </div>
+  <div
+    class="topRowContainer"
+  >
+    <span
+      aria-label="Switch to private context"
+      class="contextButton"
+      role="button"
+    >
+      <div
+        class="container containerActive"
+      >
+        <div
+          class="verticalCart"
+        >
+          <div>
+            Private Card
+          </div>
+          <div>
+            private-id
+          </div>
+        </div>
+      </div>
+    </span>
+    <span
+      aria-label="Switch to business context"
+      class="contextButton"
+      role="button"
+    >
+      <div
+        class="container"
+      >
+        <div
+          class="verticalCart"
+        >
+          <div>
+            Business Card
+          </div>
+          <div>
+            business-id
+          </div>
+        </div>
+      </div>
+    </span>
+  </div>
+</div>
+`;
+
+exports[`TopRow > renders user context entries 1`] = `
+<div>
+  <div
+    class="description"
+  >
+    Select private or business payments
+  </div>
+  <div
+    class="topRowContainer"
+  >
+    <span
+      aria-label="Switch to private context"
+      class="contextButton"
+      role="button"
+    >
+      <div
+        class="container containerActive"
+      >
+        <div
+          class="verticalCart"
+        >
+          <div>
+            Private Card
+          </div>
+          <div>
+            private-id
+          </div>
+        </div>
+      </div>
+    </span>
+    <span
+      aria-label="Switch to business context"
+      class="contextButton"
+      role="button"
+    >
+      <div
+        class="container"
+      >
+        <div
+          class="verticalCart"
+        >
+          <div>
+            Business Card
+          </div>
+          <div>
+            business-id
+          </div>
+        </div>
+      </div>
+    </span>
+  </div>
+</div>
+`;

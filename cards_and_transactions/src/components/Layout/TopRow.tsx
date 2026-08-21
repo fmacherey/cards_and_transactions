@@ -16,33 +16,38 @@ export const TopRow = ({
 }: TopRowProps) => {
   // TODO: maybe loop over Object.keys(userContext), double check with product philosophy
   return (
-    <div className={styles.topRowContainer}>
-      <span
-        onClick={() => setCurrentUserContext("private")}
-        role="button"
-        aria-label="Switch to private context"
-        className={styles.contextButton}
-      >
-        <Card isActive={currentUserContext === "private"}>
-          <VerticalCard>
-            <div>{userContext.private.description}</div>
-            <div>{userContext.private.id}</div>
-          </VerticalCard>
-        </Card>
-      </span>
-      <span
-        onClick={() => setCurrentUserContext("business")}
-        role="button"
-        aria-label="Switch to business context"
-        className={styles.contextButton}
-      >
-        <Card isActive={currentUserContext === "business"}>
-          <VerticalCard>
-            <div>{userContext.business.description}</div>
-            <div>{userContext.business.id}</div>
-          </VerticalCard>
-        </Card>
-      </span>
-    </div>
+    <>
+      <div className={styles.description}>
+        Select private or business payments
+      </div>
+      <div className={styles.topRowContainer}>
+        <span
+          onClick={() => setCurrentUserContext("private")}
+          role="button"
+          aria-label="Switch to private context"
+          className={styles.contextButton}
+        >
+          <Card isActive={currentUserContext === "private"}>
+            <VerticalCard>
+              <div>{userContext.private.description}</div>
+              <div>{userContext.private.id}</div>
+            </VerticalCard>
+          </Card>
+        </span>
+        <span
+          onClick={() => setCurrentUserContext("business")}
+          role="button"
+          aria-label="Switch to business context"
+          className={styles.contextButton}
+        >
+          <Card isActive={currentUserContext === "business"}>
+            <VerticalCard>
+              <div>{userContext.business.description}</div>
+              <div>{userContext.business.id}</div>
+            </VerticalCard>
+          </Card>
+        </span>
+      </div>
+    </>
   );
 };

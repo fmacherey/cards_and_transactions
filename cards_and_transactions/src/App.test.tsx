@@ -55,13 +55,14 @@ describe("App", () => {
       return { data: undefined };
     });
 
-    render(<App />);
+    const { container } = render(<App />);
 
     expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(container).toMatchSnapshot();
   });
 
   test("renders headline, card contexts, and private transactions by default", () => {
-    render(<App />);
+    const { container } = render(<App />);
 
     expect(screen.getByText(/Cards & Transactions/i)).toBeInTheDocument();
     expect(screen.getByText("Private Card")).toBeInTheDocument();
@@ -70,11 +71,12 @@ describe("App", () => {
     expect(screen.getByText("Food")).toBeInTheDocument();
     expect(screen.getByText("Snack")).toBeInTheDocument();
     expect(screen.queryByText("Smart Phone")).not.toBeInTheDocument();
+    expect(container).toMatchSnapshot();
   });
 
   test("switches transactions when changing to business context", async () => {
     const user = userEvent.setup();
-    render(<App />);
+    const { container } = render(<App />);
 
     await user.click(
       screen.getByRole("button", { name: /switch to business context/i }),
@@ -83,5 +85,6 @@ describe("App", () => {
     expect(screen.getByText("Smart Phone")).toBeInTheDocument();
     expect(screen.getByText("Chocolate Bar")).toBeInTheDocument();
     expect(screen.queryByText("Food")).not.toBeInTheDocument();
+    expect(container).toMatchSnapshot();
   });
 });

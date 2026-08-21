@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CardLayout > applies space-between class when requested 1`] = `
+<div>
+  <div
+    class="horizontalCart spaceBetween"
+  >
+    <div>
+      Spread content
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CardLayout > renders HorizontalCard with base layout class 1`] = `
+<div>
+  <div
+    class="horizontalCart"
+  >
+    <div>
+      Horizontal content
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CardLayout > renders VerticalCard children 1`] = `
+<div>
+  <div
+    class="verticalCart"
+  >
+    <div>
+      Vertical content
+    </div>
+  </div>
+</div>
+`;

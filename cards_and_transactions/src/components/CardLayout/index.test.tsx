@@ -13,6 +13,7 @@ describe("CardLayout", () => {
 
     expect(screen.getByText("Vertical content")).toBeInTheDocument();
     expect(container.firstElementChild).toHaveClass(styles.verticalCart);
+    expect(container).toMatchSnapshot();
   });
 
   test("renders HorizontalCard with base layout class", () => {
@@ -25,6 +26,7 @@ describe("CardLayout", () => {
     expect(screen.getByText("Horizontal content")).toBeInTheDocument();
     expect(container.firstElementChild).toHaveClass(styles.horizontalCart);
     expect(container.firstElementChild).not.toHaveClass(styles.spaceBetween);
+    expect(container).toMatchSnapshot();
   });
 
   test("applies space-between class when requested", () => {
@@ -36,5 +38,6 @@ describe("CardLayout", () => {
 
     expect(container.firstElementChild).toHaveClass(styles.horizontalCart);
     expect(container.firstElementChild).toHaveClass(styles.spaceBetween);
+    expect(container).toMatchSnapshot();
   });
 });

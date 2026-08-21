@@ -117,4 +117,5 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - add eslint, prettier, format pipeline?
 - use "style-guide" for colors, font-sizes etc.
 - muliply values by -1 because its outgoing money?
+- in top-card: show balance of all transactions
 - add filter box

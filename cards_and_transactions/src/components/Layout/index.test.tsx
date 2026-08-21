@@ -12,7 +12,7 @@ describe("TopRow", () => {
   };
 
   test("renders user context entries", () => {
-    render(
+    const { container } = render(
       <TopRow
         userContext={userContext}
         currentUserContext="private"
@@ -24,13 +24,14 @@ describe("TopRow", () => {
     expect(screen.getByText("private-id")).toBeInTheDocument();
     expect(screen.getByText("Business Card")).toBeInTheDocument();
     expect(screen.getByText("business-id")).toBeInTheDocument();
+    expect(container).toMatchSnapshot();
   });
 
   test("calls context setter when user switches context", async () => {
     const setCurrentUserContext = vi.fn();
     const user = userEvent.setup();
 
-    render(
+    const { container } = render(
       <TopRow
         userContext={userContext}
         currentUserContext="private"
@@ -40,9 +41,11 @@ describe("TopRow", () => {
 
     await user.click(screen.getByRole("button", { name: /business/i }));
     expect(setCurrentUserContext).toHaveBeenCalledWith("business");
+    expect(container).toMatchSnapshot();
 
     await user.click(screen.getByRole("button", { name: /private/i }));
     expect(setCurrentUserContext).toHaveBeenCalledWith("private");
+    expect(container).toMatchSnapshot();
   });
 });
 
@@ -58,11 +61,12 @@ describe("BottomRow", () => {
   });
 
   test("renders all transactions", () => {
-    render(<BottomRow transactions={transactions} />);
+    const { container } = render(<BottomRow transactions={transactions} />);
 
     expect(screen.getByText("Coffee")).toBeInTheDocument();
     expect(screen.getByText("3,50 €")).toBeInTheDocument();
     expect(screen.getByText("Salary")).toBeInTheDocument();
     expect(screen.getByText("-1.000,00 €")).toBeInTheDocument();
+    expect(container).toMatchSnapshot();
   });
 });

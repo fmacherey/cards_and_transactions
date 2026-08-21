@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FormatCurrency > does not highlight negative value by default 1`] = `
+<div>
+  <span
+    class=""
+  >
+    -20,00 €
+  </span>
+</div>
+`;
+
+exports[`FormatCurrency > formats negative amount as de-DE EUR 1`] = `
+<div>
+  <span
+    class=""
+  >
+    -1.000,00 €
+  </span>
+</div>
+`;
+
+exports[`FormatCurrency > formats positive amount as de-DE EUR 1`] = `
+<div>
+  <span
+    class=""
+  >
+    123,88 €
+  </span>
+</div>
+`;
+
+exports[`FormatCurrency > highlights refund values when highlightRefunds is enabled 1`] = `
+<div>
+  <span
+    class="highlightFont"
+  >
+    -20,00 €
+  </span>
+</div>
+`;

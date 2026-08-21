@@ -1,0 +1,251 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`App > renders headline, card contexts, and private transactions by default 1`] = `
+<div>
+  <main
+    class="App"
+  >
+    <h1>
+      Cards & Transactions
+    </h1>
+    <div
+      class="description"
+    >
+      Select private or business payments
+    </div>
+    <div
+      class="topRowContainer"
+    >
+      <span
+        aria-label="Switch to private context"
+        class="contextButton"
+        role="button"
+      >
+        <div
+          class="container containerActive"
+        >
+          <div
+            class="verticalCart"
+          >
+            <div>
+              Private Card
+            </div>
+            <div>
+              lkmfkl-mlfkm-dlkfm
+            </div>
+          </div>
+        </div>
+      </span>
+      <span
+        aria-label="Switch to business context"
+        class="contextButton"
+        role="button"
+      >
+        <div
+          class="container"
+        >
+          <div
+            class="verticalCart"
+          >
+            <div>
+              Business Card
+            </div>
+            <div>
+              elek-n3lk-4m3lk4
+            </div>
+          </div>
+        </div>
+      </span>
+    </div>
+    <div
+      class="bottomRowContainer"
+    >
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            Food
+          </div>
+          <span
+            class=""
+          >
+            123,88 €
+          </span>
+        </div>
+      </div>
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            Snack
+          </div>
+          <span
+            class=""
+          >
+            33,48 €
+          </span>
+        </div>
+      </div>
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            Tickets
+          </div>
+          <span
+            class=""
+          >
+            288,38 €
+          </span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+`;
+
+exports[`App > renders loading state when session data is missing 1`] = `
+<div>
+  <div>
+    Loading...
+  </div>
+</div>
+`;
+
+exports[`App > switches transactions when changing to business context 1`] = `
+<div>
+  <main
+    class="App"
+  >
+    <h1>
+      Cards & Transactions
+    </h1>
+    <div
+      class="description"
+    >
+      Select private or business payments
+    </div>
+    <div
+      class="topRowContainer"
+    >
+      <span
+        aria-label="Switch to private context"
+        class="contextButton"
+        role="button"
+      >
+        <div
+          class="container"
+        >
+          <div
+            class="verticalCart"
+          >
+            <div>
+              Private Card
+            </div>
+            <div>
+              lkmfkl-mlfkm-dlkfm
+            </div>
+          </div>
+        </div>
+      </span>
+      <span
+        aria-label="Switch to business context"
+        class="contextButton"
+        role="button"
+      >
+        <div
+          class="container containerActive"
+        >
+          <div
+            class="verticalCart"
+          >
+            <div>
+              Business Card
+            </div>
+            <div>
+              elek-n3lk-4m3lk4
+            </div>
+          </div>
+        </div>
+      </span>
+    </div>
+    <div
+      class="bottomRowContainer"
+    >
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            T-Shirt
+          </div>
+          <span
+            class=""
+          >
+            21,88 €
+          </span>
+        </div>
+      </div>
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            Smart Phone
+          </div>
+          <span
+            class=""
+          >
+            533,48 €
+          </span>
+        </div>
+      </div>
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            Chocolate Bar
+          </div>
+          <span
+            class=""
+          >
+            2,58 €
+          </span>
+        </div>
+      </div>
+      <div
+        class="container"
+      >
+        <div
+          class="horizontalCart spaceBetween"
+        >
+          <div>
+            Refund for Smart Phone
+          </div>
+          <span
+            class="highlightFont"
+          >
+            -100,00 €
+          </span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+`;

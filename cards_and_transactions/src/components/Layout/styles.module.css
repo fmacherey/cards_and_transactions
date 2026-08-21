@@ -2,16 +2,27 @@
   display: flex;
   gap: 10px;
   flex-direction: row;
-  width: 100%;
+  border: 1px solid #ccc;
+  margin: 20px;
+  border-radius: 5px;
 }
 
 .contextButton {
   flex: 1;
+  cursor: pointer;
 }
 
 .bottomRowContainer {
   display: flex;
   gap: 10px;
   flex-direction: column;
-  width: 100%;
+
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin: 20px;
+}
+
+.description {
+  text-align: left;
+  margin: 10px;
 }

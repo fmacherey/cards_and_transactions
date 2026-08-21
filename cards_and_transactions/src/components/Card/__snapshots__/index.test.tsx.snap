@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Card > adds active styles when isActive is true 1`] = `
+<div>
+  <div
+    class="container"
+  >
+    <span>
+      Base card
+    </span>
+  </div>
+</div>
+`;
+
+exports[`Card > adds active styles when isActive is true 2`] = `
+<div>
+  <div
+    class="container containerActive"
+  >
+    <span>
+      Active card
+    </span>
+  </div>
+</div>
+`;
+
+exports[`Card > renders children content 1`] = `
+<div>
+  <div
+    class="container"
+  >
+    <span>
+      Card child
+    </span>
+  </div>
+</div>
+`;
