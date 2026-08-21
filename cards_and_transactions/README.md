@@ -11,6 +11,7 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - Used model: GPT-5.3-Codex
 - Use autocompletion / next edit suggestions in vscode
 - help with boilerplate code e.g. cn/classNames helper.
+- help with implementing test spec files
 - add and maintain agents.md file, to help AI to work with the project.
 - General: always proof-read AI results before commit them
 
@@ -27,11 +28,5 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - Add loader for transaction list, when API response is taking a bit longer
 - Also the amount filter box can get a checkbox to include negative / incoming money. So filter for e.g. "250" will also show the refund of "-100" EUR.
 - Add tokens in css: use css-vars for common sizes and colors, and define these as a style guide once in index.css.
-
-## Notes for myself
-
-- readme and run instructions, bundle as zip
-- Validate soloution with AI at the end?
-- add eslint, prettier, format pipeline?
-- muliply values by -1 because its outgoing money?
-- for more then two decimal digits, handle that case
+- Add eslint and prettier as npm scripts. As of now, the builtin prettier format from my vscode was used. So when working with different IDEs/developers, format+lint should set up to shape source.
+- Amout Filter: at the moment it is possible to insert floats with more then two cent digits: handle to show a warning for the user or round to two float digits. This needs als handling for differnt currencys.

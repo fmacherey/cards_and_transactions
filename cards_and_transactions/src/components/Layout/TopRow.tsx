@@ -37,7 +37,7 @@ export const TopRow = ({
             <VerticalCard>
               <div>{userContext.private.description}</div>
               <div>{userContext.private.id}</div>
-              {userContext.private.balance ? (
+              {userContext.private.balance !== undefined ? (
                 <div className={styles.balanceContainer}>
                   Current Balance:
                   <FormatCurrency
@@ -63,7 +63,7 @@ export const TopRow = ({
             <VerticalCard>
               <div>{userContext.business.description}</div>
               <div>{userContext.business.id}</div>
-              {userContext.business.balance ? (
+              {userContext.business.balance !== undefined ? (
                 <div className={styles.balanceContainer}>
                   Current Balance:
                   <FormatCurrency

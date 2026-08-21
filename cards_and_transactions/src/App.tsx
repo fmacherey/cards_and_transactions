@@ -14,11 +14,29 @@ function App() {
   const [currentFilter, setCurrentFilter] = useState<number | null>(null);
   const [currentUserContext, setCurrentUserContext] =
     useState<UserContextKeys>("private");
-  const userSession = useUserSession();
-  const userCardDetails = useUserCardDetails();
-  const transactionDetails = useTransactionDetails();
+  const {
+    data: userSession,
+    isLoading: userSessionLoading,
+    error: userSessionError,
+  } = useUserSession();
+  const {
+    data: userCardDetails,
+    isLoading: userCardDetailsLoading,
+    error: userCardDetailsError,
+  } = useUserCardDetails();
+  const { data: transactionDetails, error: transactionDetailsError } =
+    useTransactionDetails();
 
-  if (!userSession || !userCardDetails) {
+  if (userSessionError || userCardDetailsError || transactionDetailsError) {
+    return <div>Failed to load data.</div>;
+  }
+
+  if (
+    userSessionLoading ||
+    userCardDetailsLoading ||
+    !userSession ||
+    !userCardDetails
+  ) {
     return <div>Loading...</div>;
   }
 
@@ -51,7 +69,6 @@ function App() {
       ? []
       : transactionDetails[userSession[currentUserContext]] || [];
 
-  console.log("userContext", { userContext, transactions, currentFilter });
   let filteredTransactions = transactions;
   if (currentFilter !== null) {
     filteredTransactions = transactions.filter(

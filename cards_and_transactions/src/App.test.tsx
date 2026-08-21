@@ -41,18 +41,18 @@ describe("App", () => {
   test("renders loading state when session data is missing", () => {
     mockUseSWR.mockImplementation((key: string) => {
       if (key === "user-session") {
-        return { data: undefined };
+        return { data: undefined, isLoading: true };
       }
 
       if (key === "user-card-details") {
-        return { data: CardResponse };
+        return { data: CardResponse, isLoading: false };
       }
 
       if (key === "user-transactions") {
-        return { data: TransactionResponse };
+        return { data: TransactionResponse, isLoading: false };
       }
 
-      return { data: undefined };
+      return { data: undefined, isLoading: false };
     });
 
     const { container } = render(<App />);
@@ -107,5 +107,53 @@ describe("App", () => {
     expect(screen.getByText("Smart Phone")).toBeInTheDocument();
     expect(screen.queryByText("Chocolate Bar")).not.toBeInTheDocument();
     expect(container).toMatchSnapshot();
+  });
+
+  test("renders error state when API call fails", () => {
+    mockUseSWR.mockImplementation((key: string) => {
+      if (key === "user-session") {
+        return { data: undefined, error: new Error("Session error") };
+      }
+
+      if (key === "user-card-details") {
+        return { data: CardResponse };
+      }
+
+      if (key === "user-transactions") {
+        return { data: TransactionResponse };
+      }
+
+      return { data: undefined };
+    });
+
+    render(<App />);
+
+    expect(screen.getByText("Failed to load data.")).toBeInTheDocument();
+  });
+
+  test("resets filter when switching card context", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(
+      screen.getByRole("button", { name: /switch to business context/i }),
+    );
+
+    const amountInput = screen.getByRole("textbox", {
+      name: /filter by amount greater or equal/i,
+    });
+
+    await user.type(amountInput, "500");
+
+    expect(screen.getByText("Smart Phone")).toBeInTheDocument();
+    expect(screen.queryByText("Chocolate Bar")).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /switch to private context/i }),
+    );
+
+    expect(amountInput).toHaveValue("");
+    expect(screen.getByText("Food")).toBeInTheDocument();
+    expect(screen.getByText("Snack")).toBeInTheDocument();
   });
 });
