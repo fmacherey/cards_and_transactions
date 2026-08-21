@@ -19,7 +19,7 @@ export const BottomRow = ({ transactions, description }: BottomRowProps) => {
       <div className={styles.description}>{description}</div>
       <div className={styles.bottomRowContainer}>
         {transactions.map((transation) => (
-          <Card key={transation.id} data-id={transation.id}>
+          <Card key={transation.id} data-id={transation.id} isActive>
             <HorizontalCard layout="space-between">
               <div>{transation.description}</div>
               <FormatCurrency

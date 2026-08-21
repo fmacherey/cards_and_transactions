@@ -11,7 +11,7 @@ exports[`BottomRow > renders all transactions 1`] = `
     class="bottomRowContainer"
   >
     <div
-      class="container"
+      class="container containerActive"
     >
       <div
         class="horizontalCart spaceBetween"
@@ -27,7 +27,7 @@ exports[`BottomRow > renders all transactions 1`] = `
       </div>
     </div>
     <div
-      class="container"
+      class="container containerActive"
     >
       <div
         class="horizontalCart spaceBetween"
