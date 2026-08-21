@@ -30,4 +30,4 @@ Install dependencies with `yarn install` and the run project with `yarn dev`. Un
 - Also the amount filter box can get a checkbox to include negative / incoming money. So filter for e.g. "250" will also show the refund of "-100" EUR.
 - Add tokens in css: use css-vars for common sizes and colors, and define these as a style guide once in index.css.
 - Add eslint and prettier as npm scripts. As of now, the builtin prettier format from my vscode was used. So when working with different IDEs/developers, format+lint should set up to shape source.
-- Amout Filter: at the moment it is possible to insert floats with more then two cent digits: handle to show a warning for the user or round to two float digits. This needs als handling for differnt currencys.
+- Amount Filter: at the moment it is possible to insert floats with more then two cent digits: handle to show a warning for the user or round to two float digits. This needs als handling for different currencies.
